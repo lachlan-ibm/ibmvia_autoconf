@@ -22,7 +22,7 @@ jobs:
 
     - name: Install dependencies
       run: |
-        pip install -r dev-requirements.txt
+        pip install --no-build-isolation -r dev-requirements.txt
 
     - name: Install hunspell
       run: |
