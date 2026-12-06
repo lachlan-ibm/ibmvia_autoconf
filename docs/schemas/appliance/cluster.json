@@ -28,7 +28,7 @@
       "properties": {
         "address": {
           "type": "string",
-          "description": "The IP addess or hostname of the failover server."
+          "description": "The IP address or hostname of the failover server."
         },
         "port": {
           "type": "integer",
@@ -126,7 +126,7 @@
         },
         "db2_alt_port": {
           "type": "string",
-          "description": "The portt of the fail-over server in DB2 HADR/ACR environments. This property is only valid if ``type`` is 'db2'"
+          "description": "The port of the fail-over server in DB2 HADR/ACR environments. This property is only valid if ``type`` is 'db2'"
         },
         "db2_ssl_version": {
           "type": "string",
