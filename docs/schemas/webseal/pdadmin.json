@@ -203,12 +203,12 @@
         "any_other": {
           "type": "string",
           "description": "Permissions applied to users who do not match any of the defined user/group permissions.",
-          "pattern": "^[Tcmdbsvarxl]*$"
+          "pattern": "^[TcmdbsvaBRrxl]*$"
         },
         "unauthenticated": {
           "type": "string",
           "description": "Permissions applied to unauthenticated users.",
-          "pattern": "^[Tcmdbsvarxl]*$"
+          "pattern": "^[TcmdbsvaBRrxl]*$"
         }
       },
       "required": ["name", "any_other", "unauthenticated"]
@@ -239,7 +239,7 @@
         "permissions": {
           "type": "string",
           "description": "Permission bit-string, eg. Tcmdbsvarxl",
-          "pattern": "^[Tcmdbsvarxl]*$"
+          "pattern": "^[TcmdbsvaBRrxl]*$"
         }
       },
       "required": ["name", "permissions"]

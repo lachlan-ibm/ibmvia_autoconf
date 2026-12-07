@@ -4,7 +4,7 @@
   "description": "WebSEAL Reverse Proxy module configuration properties",
   "type": "object",
   "properties": {
-    "webseal": { "$ref": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/refs/heads/stable/docs/schemas/webseal/reverse_proxy.json" },
+    "reverse_proxy": { "$ref": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/refs/heads/stable/docs/schemas/webseal/reverse_proxy.json" },
     "pdadmin": { "$ref": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/refs/heads/stable/docs/schemas/webseal/pdadmin.json" },
     "client_cert_mapping": { "$ref": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/refs/heads/stable/docs/schemas/webseal/client_cert_mapping.json" },
     "junction_mapping": { "$ref": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/refs/heads/stable/docs/schemas/webseal/junction_mapping.json" },

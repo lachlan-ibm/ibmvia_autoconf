@@ -308,7 +308,7 @@
           }
         }
       },
-      "required": ["active_delegate_id", "properties"]
+      "required": ["active_delegate_id"]
     },
     "ExtensionMapping": {
       "type": "object",

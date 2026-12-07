@@ -34,8 +34,11 @@
           "description": "This is a one-time name identifier that allows a user to access a service through an anonymous identity. The user name entered here is one that the service provider will recognize as a one-time name identifier for a legitimate user in the local user registry."
         },
         "artifact_resolution_services": {
-          "$ref": "common_definitions.json#/$defs/ArtifactResolutionService",
-          "description": "Partner's endpoints where artifacts are exchanged for actual SAML messages. Required if artifact binding is enabled."
+          "type": "array",
+          "description": "Partner's endpoints where artifacts are exchanged for actual SAML messages. Required if artifact binding is enabled.",
+          "items": {
+              "$ref": "common_definitions.json#/$defs/ArtifactResolutionService"
+          }
         },
         "assertion_settings": {
           "$ref": "common_definitions.json#/$defs/AssertionSettings",

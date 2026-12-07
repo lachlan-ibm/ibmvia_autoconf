@@ -156,7 +156,7 @@
         },
         "key_file": {
           "type": "string",
-          "description": "The key database to be used as an SSL truststore."
+          "description": "The key database to be used as an SSL truststore. This property is required if ``ssl`` is ``true``."
         },
         "key_label": {
           "type": "string",
@@ -180,9 +180,7 @@
         "port",
         "bind_dn",
         "bind_password",
-        "ssl",
-        "key_file",
-        "key_label"
+        "ssl"
       ]
     },
     "LDAPServer": {

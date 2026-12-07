@@ -135,9 +135,25 @@
         },
         "public_key_algorithms": {
           "type": "array",
-          "description": "List of COSE algorithm identifiers to permit.",
+          "description": "List of signature algorithms to permit.",
           "items": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "SHA1withRSA",
+              "SHA256withRSA",
+              "SHA384withRSA",
+              "SHA512withRSA",
+              "SHA256withECDSA",
+              "SHA384withECDSA",
+              "SHA512withECDSA",
+              "Ed25519",
+              "SHA256withRSASSA-PSS",
+              "SHA384withRSASSA-PSS",
+              "SHA512withRSASSA-PSS",
+              "ML-DSA-44",
+              "ML-DSA-67",
+              "ML-DSA-87"
+            ]
           }
         },
         "compound_all_valid": {

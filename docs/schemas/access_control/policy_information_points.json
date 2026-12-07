@@ -49,7 +49,6 @@
       "required": [
         "name",
         "type",
-        "attributes",
         "properties"
       ]
     },

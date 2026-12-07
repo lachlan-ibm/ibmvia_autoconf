@@ -2,119 +2,128 @@
   "$schema": "https://json-schema.org/draft/2019-09/schema#",
   "$id": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/stable/docs/schemas/base/ssl_certificates.json",
   "description": "X509 Certificates and PCKS12 key-files to be imported into Verify Identity Access SSL databases. Each entry in the list can have four keys: database name; personal certificates; certificates loaded from URL's; and signer certificates. Alternatively a SSL Certifiacte Datbase can be imported from a `.kdb` and corresponding `.sth` file. If a database does not exist on the appliance then it is created before files are imported.\n\nSSL certificates are imported into the appliance by reading files from the file system. Therefore any PKI which is to be imported into the appliance must specify the fully-qualified path or be a path relative to the `IVIA_CONFIG_BASE` environment variable.",
-  "type": "object",
-  "properties": {
-    "name": {
-      "type": "string",
-      "description": "Name of SSL database to configure. If database does not exist it will be created. Either name or kdb_file must be defined."
-    },
-    "kdb_file": {
-      "type": "string",
-      "description": "Path to the .kdb file to import as a SSL database. Required if importing a SSL KDB.",
-      "pattern": ".*\\.kdb$"
-    },
-    "sth_file": {
-      "type": "string",
-      "description": "Path to the .sth file for the specified kdb_file. Required if kdb_file is set.",
-      "pattern": ".*\\.sth$"
-    },
-    "signer_certificates": {
-      "type": "array",
-      "description": "List of signer certificates to import from files, fetch dynamically from URLs, or remove. Each entry can be a string (file path) or an object with operation details.",
-      "items": {
-        "oneOf": [
-          {
-            "title": "File Path [deprecated]",
-            "type": "string",
-            "description": "File path for certificate to import. Filename is used as label.",
-            "pattern": ".*\\.(pem|der|crt|cer)$"
-          },
-          {
-            "title": "Certificate Operation",
-            "type": "object",
-            "description": "Modify the contents of the signer certificates partition of a SSL database.",
-            "properties": {
-              "file": {
-                "type": "string",
-                "description": "Path to certificate file to import",
-                "pattern": ".*\\.(pem|der|crt|cer)$"
-              },
-              "url": {
-                "type": "string",
-                "description": "URL endpoint to fetch certificate from. Format: 'hostname:port' or just 'hostname' (defaults to port 443)"
-              },
-              "operation": {
-                "type": "string",
-                "enum": ["import", "fetch", "remove"],
-                "default": "import",
-                "description": "Operation to perform: import (from file), fetch (from URL), or remove (from database)"
-              },
-              "label": {
-                "type": "string",
-                "description": "SSL database alias. Defaults to filename for imports. Required for remove operations; optional for fetch and import operations."
-              },
-              "replace": {
-                "type": "boolean",
-                "description": "If enabled, the autoconf module will attempt to remove a signer certificate with the given ``label``. If ``label`` is not set, then this option is ignored. This option does not affect the \"remove\" ``operation``. If the label does not exist in the given ssl database then this will not log an error.",
-                "default": false
-              }
-            },
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/SSLCertificateDatabase"
+  },
+  "$defs": {
+    "SSLCertificateDatabase": {
+      "type": "object",
+      "description": "An SSL Database on a Verify Identity Access deployment.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of SSL database to configure. If database does not exist it will be created. Either name or kdb_file must be defined."
+        },
+        "kdb_file": {
+          "type": "string",
+          "description": "Path to the .kdb file to import as a SSL database. Required if importing a SSL KDB.",
+          "pattern": ".*\\.kdb$"
+        },
+        "sth_file": {
+          "type": "string",
+          "description": "Path to the .sth file for the specified kdb_file. Required if kdb_file is set.",
+          "pattern": ".*\\.sth$"
+        },
+        "signer_certificates": {
+          "type": "array",
+          "description": "List of signer certificates to import from files, fetch dynamically from URLs, or remove. Each entry can be a string (file path) or an object with operation details.",
+          "items": {
             "oneOf": [
               {
-                "title": "Import from File",
-                "required": ["file"],
-                "properties": {"operation": {"const": "import"}}
+                "title": "File Path [deprecated]",
+                "type": "string",
+                "description": "File path for certificate to import. Filename is used as label.",
+                "pattern": ".*\\.(pem|der|crt|cer)$"
               },
               {
-                "title": "Fetch from URL",
-                "required": ["url"],
-                "properties": {"operation": {"const": "fetch"}}
-              },
-              {
-                "title": "Remove Certificate",
-                "required": ["label"],
-                "properties": {"operation": {"const": "remove"}}
+                "title": "Certificate Operation",
+                "type": "object",
+                "description": "Modify the contents of the signer certificates partition of a SSL database.",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "description": "Path to certificate file to import",
+                    "pattern": ".*\\.(pem|der|crt|cer)$"
+                  },
+                  "url": {
+                    "type": "string",
+                    "description": "URL endpoint to fetch certificate from. Format: 'hostname:port' or just 'hostname' (defaults to port 443)"
+                  },
+                  "operation": {
+                    "type": "string",
+                    "enum": ["import", "fetch", "remove"],
+                    "default": "import",
+                    "description": "Operation to perform: import (from file), fetch (from URL), or remove (from database)"
+                  },
+                  "label": {
+                    "type": "string",
+                    "description": "SSL database alias. Defaults to filename for imports. Required for remove operations; optional for fetch and import operations."
+                  },
+                  "replace": {
+                    "type": "boolean",
+                    "description": "If enabled, the autoconf module will attempt to remove a signer certificate with the given ``label``. If ``label`` is not set, then this option is ignored. This option does not affect the \"remove\" ``operation``. If the label does not exist in the given ssl database then this will not log an error.",
+                    "default": false
+                  }
+                },
+                "oneOf": [
+                  {
+                    "title": "Import from File",
+                    "required": ["file"],
+                    "properties": {"operation": {"const": "import"}}
+                  },
+                  {
+                    "title": "Fetch from URL",
+                    "required": ["url"],
+                    "properties": {"operation": {"const": "fetch"}}
+                  },
+                  {
+                    "title": "Remove Certificate",
+                    "required": ["label"],
+                    "properties": {"operation": {"const": "remove"}}
+                  }
+                ]
               }
             ]
           }
-        ]
-      }
-    },
-    "personal_certificates": {
-      "type": "array",
-      "description": "List of file paths for personal certificates (PKCS#12) to import.",
-      "items": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "Optional label to include when importing the certificate. If this is not present the CN X.500 attribute is used."
-          },
-          "p12_file": {
-            "type": "string",
-            "description": "Path to PKCS12 file to import as a personal certificate/key.",
-            "pattern": ".*\\.(p12|pfx)$"
-          },
-          "secret": {
-            "type": "string",
-            "description": "Optional secret to decrypt personal certificate.",
-            "format": "password"
-          },
-          "replace": {
-            "type": "boolean",
-            "description": "If enabled, the autoconf module will attempt to remove a personal certificate with the given ``name``. If ``name`` is not set, then this option is ignored. If the name does not exist in the given ssl database then this will not log an error.",
-            "default": false
-          },
-          "remove": {
-            "type": "boolean",
-            "description": "If enabled, the autoconf module will attempt to remove the given label from the personal certificates partition of the ssl database.",
-            "default": false
-          }
         },
-        "anyOf": [
-          { "required": ["p12_file", "secret"] },
-          { "required": ["name", "remove"] }
-        ]
+        "personal_certificates": {
+          "type": "array",
+          "description": "List of file paths for personal certificates (PKCS#12) to import.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Optional label to include when importing the certificate. If this is not present the CN X.500 attribute is used."
+              },
+              "p12_file": {
+                "type": "string",
+                "description": "Path to PKCS12 file to import as a personal certificate/key.",
+                "pattern": ".*\\.(p12|pfx)$"
+              },
+              "secret": {
+                "type": "string",
+                "description": "Optional secret to decrypt personal certificate.",
+                "format": "password"
+              },
+              "replace": {
+                "type": "boolean",
+                "description": "If enabled, the autoconf module will attempt to remove a personal certificate with the given ``name``. If ``name`` is not set, then this option is ignored. If the name does not exist in the given ssl database then this will not log an error.",
+                "default": false
+              },
+              "remove": {
+                "type": "boolean",
+                "description": "If enabled, the autoconf module will attempt to remove the given label from the personal certificates partition of the ssl database.",
+                "default": false
+              }
+            },
+            "anyOf": [
+              { "required": ["p12_file", "secret"] },
+              { "required": ["name", "remove"] }
+            ]
+          }
+        }
       }
     }
   },

@@ -6,6 +6,7 @@
   "properties": {
     "api_protection": { "$ref": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/refs/heads/stable/docs/schemas/access_control/api_protection.json" },
     "authentication": { "$ref": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/refs/heads/stable/docs/schemas/access_control/authentication.json" },
+    "access_control": { "$ref": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/refs/heads/stable/docs/schemas/access_control/access_control.json" },
     "context_based_access": { "$ref": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/refs/heads/stable/docs/schemas/access_control/access_control.json" },
     "attributes": { "$ref": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/refs/heads/stable/docs/schemas/access_control/attributes.json" },
     "obligations": { "$ref": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/refs/heads/stable/docs/schemas/access_control/obligations.json" },

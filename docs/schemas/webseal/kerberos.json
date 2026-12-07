@@ -5,14 +5,8 @@
   "type": "object",
   "properties": {
     "libdefaults": {
-      "type": "array",
-      "description": "List of key: value properties to configure as defaults.",
-      "items": {
-        "type": "object",
-        "additionalProperties": {
-          "type": "string"
-        }
-      }
+      "type": "object",
+      "description": "Key: value properties to configure as defaults. The name of keys are dependant on the Kerberos properties being set."
     },
     "realms": {
       "type": "array",

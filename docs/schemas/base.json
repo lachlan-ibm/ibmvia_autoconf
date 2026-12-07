@@ -22,7 +22,7 @@
     "mapping_rules": { "$ref": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/refs/heads/stable/docs/schemas/access_control/mapping_rules.json" },
     "point_of_contact": { "$ref": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/refs/heads/stable/docs/schemas/federation/point_of_contact_profiles.json" },
     "server_connections": { "$ref": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/refs/heads/stable/docs/schemas/access_control/server_connections.json" },
-    "runtime_configuration": { "$ref": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/refs/heads/stable/docs/schemas/access_control/runtime_configuration.json" },
+    "runtime_properties": { "$ref": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/refs/heads/stable/docs/schemas/access_control/runtime_configuration.json" },
     "kerberos": { "$ref": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/refs/heads/stable/docs/schemas/webseal/kerberos.json" }
   },
   "unevaluatedProperties": false

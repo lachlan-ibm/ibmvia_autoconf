@@ -135,7 +135,6 @@
         "port",
         "ssl",
         "user",
-        "password",
         "db_name"
       ]
     },
