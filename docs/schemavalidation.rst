@@ -7,7 +7,7 @@ IDE editors can use a directive at the top of the file to fetch the schema defin
 
 .. code-block:: yaml
 
-    # yaml-language-server: $schema=https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/stable/docs/schemas/ivia-config.json
+    # yaml-language-server: $schema=https://ibm-verify.github.io/ibm-verify-identity-access-automated-configurator/schemas/ivia-config.json
     mgmt_base_url: "https://localhost:9443"
     mgmt_user: admin
     container:

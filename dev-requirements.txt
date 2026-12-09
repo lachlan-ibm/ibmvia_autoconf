@@ -12,6 +12,7 @@ twine
 sphinx<9
 sphinx-rtd-theme
 sphinx_toolbox
+shutil
 typing
 build
 json-schema-for-humans

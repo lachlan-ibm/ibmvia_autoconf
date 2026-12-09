@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2019-09/schema#",
-  "$id": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/stable/docs/schemas/federation/oidc_relying_party.json",
+  "$id": "https://ibm-verify.github.io/ibm-verify-identity-access-automated-configurator/schemas/federation/oidc_relying_party.json",
   "title": "OIDC Relying Party Configuration",
   "description": "Configuration for an OpenID Connect Relying Party federation.",
   "type": "object",

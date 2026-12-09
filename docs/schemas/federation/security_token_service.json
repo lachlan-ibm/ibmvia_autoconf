@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2019-09/schema#",
-  "$id": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/stable/docs/schemas/federation/security_token_service.json",
+  "$id": "https://ibm-verify.github.io/ibm-verify-identity-access-automated-configurator/schemas/federation/security_token_service.json",
   "description": "Configuration for Security Token Service (STS) chain templates and chains for security token transformation and validation.",
   "type": "object",
   "properties": {

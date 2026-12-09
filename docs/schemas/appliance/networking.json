@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2019-09/schema#",
-  "$id": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/stable/docs/schemas/appliance/networking.json",
+  "$id": "https://ibm-verify.github.io/ibm-verify-identity-access-automated-configurator/schemas/appliance/networking.json",
   "description": "Configuration for network interfaces, routes, DNS, host file entries, and hostname on IBM Verify Access appliances. Care must be taken when configuring network interfaces to ensure that the interface used to configure the appliance is not changed (as this will result in the automation tool failing).",
   "type": "object",
   "properties": {

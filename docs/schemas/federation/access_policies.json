@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2019-09/schema#",
-  "$id": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/stable/docs/schemas/federation/access_policies.json",
+  "$id": "https://ibm-verify.github.io/ibm-verify-identity-access-automated-configurator/schemas/federation/access_policies.json",
   "description": "Configuration for federation access policies that define JavaScript-based policy rules. Access policies can be applied to the deployment types:\n- SAML 2.0 identity provider federation\n- SAML 2.0 service provider partner to an identity provider federation\n- OpenID Connect and API Protection Definition",
   "type": "array",
   "items": {

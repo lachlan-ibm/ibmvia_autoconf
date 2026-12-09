@@ -1,14 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2019-09/schema#",
-  "$id": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/stable/docs/schemas/ivia-config.json",
+  "$id": "https://ibm-verify.github.io/ibm-verify-identity-access-automated-configurator/schemas/ivia-config.json",
   "description": "Configuration schema for IBM Verify Identiy Access",
   "type": "object",
   "properties": {
-    "access_control": { "$ref": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/refs/heads/stable/docs/schemas/aac.json" },
-    "federation": { "$ref": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/refs/heads/stable/docs/schemas/fed.json" },
-    "webseal":{ "$ref": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/refs/heads/stable/docs/schemas/wrp.json" },
-    "container": { "$ref": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/refs/heads/stable/docs/schemas/container.json" },
-    "appliance": { "$ref": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/refs/heads/stable/docs/schemas/appliance.json" },
+    "access_control": { "$ref": "https://ibm-verify.github.io/ibm-verify-identity-access-automated-configurator/schemas/aac.json" },
+    "federation": { "$ref": "https://ibm-verify.github.io/ibm-verify-identity-access-automated-configurator/schemas/fed.json" },
+    "webseal":{ "$ref": "https://ibm-verify.github.io/ibm-verify-identity-access-automated-configurator/schemas/wrp.json" },
+    "container": { "$ref": "https://ibm-verify.github.io/ibm-verify-identity-access-automated-configurator/schemas/container.json" },
+    "appliance": { "$ref": "https://ibm-verify.github.io/ibm-verify-identity-access-automated-configurator/schemas/appliance.json" },
     "mgmt_base_url": {
         "type": "string",
         "description": "The URL used to connect to the IVIA management interface. This can also be set via an environment property."

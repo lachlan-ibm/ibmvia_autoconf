@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2019-09/schema#",
-  "$id": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/stable/docs/schemas/federation/common_definitions.json",
+  "$id": "https://ibm-verify.github.io/ibm-verify-identity-access-automated-configurator/schemas/federation/common_definitions.json",
   "title": "Federation Common Definitions",
   "description": "Reusable schema components shared across different federation types (SAML 2.0, OIDC, WS-Federation). These definitions can be referenced from other federation schemas using $ref.",
   "$defs": {

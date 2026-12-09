@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2019-09/schema#",
-  "$id": "https://raw.githubusercontent.com/ibm-verify/ibm-verify-identity-access-automated-configurator/stable/docs/schemas/federation/point_of_contact_profiles.json",
+  "$id": "https://ibm-verify.github.io/ibm-verify-identity-access-automated-configurator/schemas/federation/point_of_contact_profiles.json",
   "title": "Point of Contact Profiles Configuration",
   "description": "Configuration for Point of Contact (PoC) profiles that define callback modules for federation authentication flows.",
   "type": "object",

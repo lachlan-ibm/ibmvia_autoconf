@@ -13,7 +13,6 @@
 import os
 import sys
 sys.path.insert(0, os.path.abspath('..'))
-sys.path.insert(0, os.path.abspath('/home/lowkey/git.workspace/pyisam')) #TEMPORARY
 
 
 # -- Project information -----------------------------------------------------
@@ -84,3 +83,17 @@ html_css_files = [
 ]
 
 html_static_path = ['_static', 'schema_html']
+
+## Vanity url for schemas...
+
+def _copy_schemas(app, exception):
+    if exception is None and app.builder.format == 'html':
+        import shutil
+        shutil.copytree(
+            os.path.join(app.srcdir, 'schemas'),
+            os.path.join(app.outdir, 'schemas'),
+            dirs_exist_ok=True,
+        )
+
+def setup(app):
+    app.connect('build-finished', _copy_schemas)
